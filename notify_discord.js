@@ -1,22 +1,27 @@
-import data from "./playwright-report/results.json" with { type: "json" };
+var fs = require('fs');
 
+fs.readFile('playwright-report/results.json', 'utf-8', function (err, data) {
+    if (err) throw err;
 
-if(data.failed != 0){
-    fetch(
-  process.env.DISCORD_WEBHOOK_URL,
-  {
-    method: 'post',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      // the username to be displayed
-      username: 'glorp',
-      content: "tests failed!",
-    }),
-  }
-);
-}
+    var obj = JSON.parse(data);
+
+    if(obj.failed != 0){
+        fetch(
+            process.env.DISCORD_WEBHOOK_URL,
+            {
+                method: 'post',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                // the username to be displayed
+                username: 'glorp',
+                content: "tests failed!",
+                }),
+            }
+        );
+    }
+});
 
 fetch(
   process.env.DISCORD_WEBHOOK_URL,
