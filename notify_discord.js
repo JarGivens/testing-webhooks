@@ -30,7 +30,7 @@ console.log(messageData.username);
 // );
 
 fetch(
-  'https://discord.com/api/webhooks/1452740428947259433/K-yDhvdCEyHb8fp8JLc1Xs31O2oLcUEpy4vxMpv_N8LxBzqU-bgN7dV5R9pOQN85XU-F',
+  process.env.DISCORD_WEBHOOK_URL,
   {
     method: 'post',
     headers: {
