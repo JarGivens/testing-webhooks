@@ -30,20 +30,6 @@ fs.readFile('ctrf/ctrf-report.json', 'utf-8', function (err, data) {
                     }),
                 }
             );
-            fetch(
-                process.env.DISCORD_WEBHOOK_URL,
-                {
-                    method: 'post',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        // the username to be displayed
-                        username: 'glorp',
-                        content: "",
-                    }),
-                }
-            );
         }
     }
 });
