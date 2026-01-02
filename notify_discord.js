@@ -13,20 +13,6 @@ fs.readFile('ctrf/ctrf-report.json', 'utf-8', function (err, data) {
                 failed_tests.push(obj.results.tests[i]);
             }
         }
-        fetch(
-                process.env.DISCORD_WEBHOOK_URL,
-                {
-                    method: 'post',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        // the username to be displayed
-                        username: 'glorp',
-                        content: "PLAYWRIGHT TEST FAILURES:",
-                    }),
-                }
-            );
         for(var i = 0; i < failed_tests.length; i++){
             fetch(
                 process.env.DISCORD_WEBHOOK_URL,
@@ -38,7 +24,7 @@ fs.readFile('ctrf/ctrf-report.json', 'utf-8', function (err, data) {
                     body: JSON.stringify({
                         // the username to be displayed
                         username: 'glorp',
-                        content: "Test failed: \"" + failed_tests[i].name + "\"",
+                        content: "❌TSC Health Check Failed: \n Test: \"" + failed_tests[i].name + "\" \n" + failed_tests[i].message,
                     }),
                 }
             );
