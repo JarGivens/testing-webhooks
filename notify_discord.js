@@ -15,6 +15,7 @@ fs.readFile('ctrf/ctrf-report.json', 'utf-8', function (err, data) {
         } 
         for(var i = 0; i < failed_tests.length; i++){
             var errorMessage = failed_tests[i].message.split("Call log:")
+            var browser = failed_tests[i].suite.split(">");
             fetch(
                 process.env.DISCORD_WEBHOOK_URL,
                 {
@@ -25,7 +26,7 @@ fs.readFile('ctrf/ctrf-report.json', 'utf-8', function (err, data) {
                     body: JSON.stringify({
                         // the username to be displayed
                         username: 'glorp',
-                        content: "❌TSC Health Check Failed: \n Test: \"" + failed_tests[i].name + "\" \n" + errorMessage[0],
+                        content: "❌TSC Health Check Failed (" + browser[0] + "): \n Test: \"" + failed_tests[i].name + "\" \n" + errorMessage[0],
                     }),
                 }
             );
