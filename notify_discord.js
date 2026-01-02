@@ -1,5 +1,5 @@
 var fs = require('fs');
-
+//adding comment to be able to commit
 fs.readFile('ctrf/ctrf-report.json', 'utf-8', function (err, data) {
     if (err) throw err;
 
